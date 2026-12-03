@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student ID Card Generator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: min(900px, 100%);
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    form,
+    .id-card {
+      padding: 24px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 4px 14px #00000014;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .id-card {
+      overflow: hidden;
+      padding: 0;
+      border: 2px solid #2563eb;
+    }
+
+    .card-header {
+      padding: 14px;
+      background: #2563eb;
+      color: white;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .card-header p {
+      margin: 5px 0 0;
+    }
+
+    .card-content {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+      align-items: center;
+    }
+
+    .photo {
+      width: 100px;
+      height: 120px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #64748b;
+      text-align: center;
+    }
+
+    .details p {
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .sample-note {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      h1,
+      form,
+      .sample-note {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      .id-card {
+        width: 360px;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Student ID Card Generator</h1>
+
+    <div class="layout">
+      <form id="studentForm">
+        <label for="school">School name</label>
+        <input id="school" placeholder="Example High School" required>
+
+        <label for="name">Student name</label>
+        <input id="name" placeholder="Alex Student" required>
+
+        <label for="studentNumber">Student number</label>
+        <input id="studentNumber" placeholder="SAMPLE-001" required>
+
+        <label for="grade">Grade or class</label>
+        <input id="grade" placeholder="Grade 9" required>
+
+        <label for="email">School email (optional)</label>
+        <input id="email" type="email" placeholder="alex@example.edu">
+
+        <button type="submit">Generate card</button>
+        <button type="button" id="printButton">Print card</button>
+      </form>
+
+      <section class="id-card" aria-label="Student ID card preview">
+        <div class="card-header">
+          <h2 id="cardSchool">Your School</h2>
+          <p>STUDENT CARD · SAMPLE</p>
+        </div>
+
+        <div class="card-content">
+          <div class="photo">Photo<br>placeholder</div>
+          <div class="details">
+            <p><strong>Name:</strong> <span id="cardName">Student Name</span></p>
+            <p><strong>ID:</strong> <span id="cardNumber">SAMPLE-001</span></p>
+            <p><strong>Class:</strong> <span id="cardGrade">Grade or class</span></p>
+            <p><strong>Email:</strong> <span id="cardEmail">—</span></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="sample-note">
+      For a school project or practice only. This page creates a sample card,
+      not an official school ID.
+    </p>
+  </main>
+
+  <script>
+    const form = document.querySelector("#studentForm");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      document.querySelector("#cardSchool").textContent =
+        document.querySelector("#school").value.trim() || "Your School";
+
+      document.querySelector("#cardName").textContent =
+        document.querySelector("#name").value.trim() || "Student Name";
+
+      document.querySelector("#cardNumber").textContent =
+        document.querySelector("#studentNumber").value.trim() || "SAMPLE-001";
+
+      document.querySelector("#cardGrade").textContent =
+        document.querySelector("#grade").value.trim() || "Grade or class";
+
+      document.querySelector("#cardEmail").textContent =
+        document.querySelector("#email").value.trim() || "—";
+    });
+
+    document.querySelector("#printButton").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
